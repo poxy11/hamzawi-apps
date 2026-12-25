@@ -32,18 +32,18 @@
     }
   ],
   "store": {
-    "catalogVersion": 1,
+    "catalogVersion": 2,
     "developer": "المطوّر حمزاوي",
     "name": "متجر حمزاوي",
     "updatedAt": "2026-12-25"
   },
   "storeUpdate": {
-    "downloadUrl": "https://raw.githubusercontent.com/poxy11/hamzawi-apps/main/apps/hamzawi-store-1.0.apk.b64",
     "package": "com.hamzawi.store",
-    "sha256": "14860b05c539dd5a7cde6bb6871417f6695b412c0ff04630db60b8c1fca4efb6",
-    "sizeBytes": 657784,
-    "versionCode": 1,
-    "versionName": "1.0",
-    "encoding": "base64"
+    "versionName": "1.1",
+    "versionCode": 2,
+    "downloadUrl": "https://raw.githubusercontent.com/poxy11/hamzawi-apps/main/apps/hamzawi-store-1.1.apk.b64",
+    "encoding": "base64",
+    "sizeBytes": 665976,
+    "sha256": "7a6a9c5a52400a97e813079e5fbbaff9cdbb66dca0f2eaa4c2f9eeb37ee7a1dd"
   }
 }

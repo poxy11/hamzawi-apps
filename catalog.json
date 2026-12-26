@@ -50,18 +50,19 @@
     }
   ],
   "store": {
-    "catalogVersion": 5,
+    "catalogVersion": 6,
     "developer": "المطوّر حمزاوي",
     "name": "متجر حمزاوي",
-    "updatedAt": "2026-12-25"
+    "updatedAt": "2026-12-26"
   },
   "storeUpdate": {
     "package": "com.hamzawi.store",
-    "versionName": "1.2",
-    "versionCode": 3,
-    "downloadUrl": "https://raw.githubusercontent.com/poxy11/hamzawi-apps/main/apps/hamzawi-store-1.2.apk.b64",
+    "versionName": "1.3",
+    "versionCode": 4,
+    "downloadUrl": "https://raw.githubusercontent.com/poxy11/hamzawi-apps/main/apps/hamzawi-store-1.3.apk.b64",
     "encoding": "base64",
-    "sizeBytes": 670072,
-    "sha256": "f3ce6e5474cccd0bfcebc9eca6d61a51a151119bda935cebc6bf182064380c99"
+    "sizeBytes": 665976,
+    "sha256": "4fa2c79b706aad12189f280ba3bc6e4569120cc2c6d1fd5e39fc9a3fc2fae51b",
+    "whatsNew": "نسخة المستخدمين: نفس المتجر تماماً بدون قسم رفع الملفات (الرفع صار بنسخة إدارة خاصة بالمطوّر)"
   }
 }

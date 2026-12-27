@@ -103,19 +103,19 @@
    "title": "تطبيقات حمزاوي الرسمية 💙",
    "updatedAt": "2026-12-26T17:08:34+03:00"
   },
-  "catalogVersion": 24,
+  "catalogVersion": 25,
   "developer": "المطوّر حمزاوي",
   "name": "متجر حمزاوي",
   "updatedAt": "2026-12-27"
  },
  "storeUpdate": {
-  "downloadUrl": "https://raw.githubusercontent.com/poxy11/hamzawi-apps/main/apps/hamzawi-store-1.8.apk.b64",
+  "downloadUrl": "https://raw.githubusercontent.com/poxy11/hamzawi-apps/main/apps/hamzawi-store-1.9.apk.b64",
   "encoding": "base64",
   "package": "com.hamzawi.store",
-  "sha256": "7eb872a46c924e097ca29ddf3ffd2062407568919e4b2d5a01fd52fa4b6a2ebf",
-  "sizeBytes": 670072,
-  "versionCode": 9,
-  "versionName": "1.8",
-  "whatsNew": "طلبات التطبيقات تتحدث تلقائياً كل ثانيتين، وملاحظة حمزاوي على طلبك تظهر عندك بقائمة «طلباتي»"
+  "sha256": "c4b20fc7b875b8e0c2e0c57bb3233976dc232089498625f9f56247d1dcabc6b1",
+  "sizeBytes": 678264,
+  "versionCode": 10,
+  "versionName": "1.9",
+  "whatsNew": "تقييمات وتعليقات بالنجوم لكل تطبيق، عدّاد تحميلات، ومحادثة مع حمزاوي داخل طلبك مع شارة رسائل جديدة"
  }
 }

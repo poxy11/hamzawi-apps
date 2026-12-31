@@ -6,43 +6,129 @@
 <title>متجر حمزاوي — حمّل التطبيق</title>
 <meta name="description" content="متجر حمزاوي: مناسبات الشيعة، المسبحة الإلكترونية، مفاتيح الجنان وتطبيقات أخرى خفيفة تعمل دون إنترنت، من المطوّر حمزاوي.">
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(180deg,#04352b,#065f46 55%,#04352b);color:#fff;min-height:100vh}
-  .wrap{max-width:560px;margin:0 auto;padding:32px 20px 48px;text-align:center}
-  .icon{width:112px;height:112px;margin:0 auto;border-radius:28px;box-shadow:0 12px 32px rgba(0,0,0,.35);border:2px solid #d4af37;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:56px}
-  h1{font-size:34px;margin:18px 0 6px;color:#f5d97e}
-  .sub{opacity:.92;line-height:1.9;font-size:17px;margin:0 0 8px}
-  .ver{opacity:.85;line-height:1.8;margin:0 0 22px;color:#f5d97e}
-  .apps{display:grid;gap:10px;margin:0 0 24px;text-align:right}
-  .app{background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:14px 16px;line-height:1.8}
-  .app b{color:#f5d97e}
-  button{width:100%;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:700;cursor:pointer}
-  #dl{background:linear-gradient(180deg,#f5d97e,#d4af37);color:#04352b}
-  #dl:disabled{opacity:.6}
-  .wa{display:block;margin-top:12px;background:#25d366;color:#06351f;text-decoration:none;border-radius:16px;padding:16px;font-size:18px;font-weight:700}
-  #status{min-height:28px;margin:14px 0 0;line-height:1.8}
-  .steps{text-align:right;background:rgba(0,0,0,.22);border-radius:16px;padding:16px 20px;line-height:2;margin-top:22px}
-  .steps b{color:#f5d97e}
-  footer{margin-top:26px;opacity:.9;line-height:1.9}
+  :root{
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --ease-spring:cubic-bezier(.34,1.56,.64,1);
+    --gold:#d4af37;--gold-2:#f5d97e;--deep:#04352b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;
+    background:linear-gradient(180deg,#04352b,#065f46 55%,#04352b)}
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 85% -5%,rgba(245,217,126,.20),transparent 60%),
+      radial-gradient(700px 500px at 10% 105%,rgba(37,211,102,.14),transparent 60%),
+      linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px;
+    animation:bgdrift 26s var(--ease-out) infinite alternate}
+  @keyframes bgdrift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:0 30px,0 -30px,44px 44px,44px 44px}}
+  .wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:34px 18px 48px;text-align:center}
+  .rise{opacity:0;transform:translateY(22px);animation:rise .85s var(--ease-out) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}
+  .d4{animation-delay:.35s}.d5{animation-delay:.45s}.d6{animation-delay:.55s}
+  .icon{width:112px;height:112px;margin:0 auto;border-radius:28px;font-size:56px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+    border:2px solid var(--gold);box-shadow:0 14px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.35);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  h1{font-size:36px;margin:18px 0 6px;
+    background:linear-gradient(100deg,var(--gold-2) 35%,#fff8dd 50%,var(--gold-2) 65%);
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 4.5s var(--ease-out) infinite}
+  @keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+  .badge{display:inline-block;margin:2px 0 10px;padding:5px 16px;border-radius:999px;font-size:14px;font-weight:700;
+    color:var(--deep);background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    animation:pulse 2.2s var(--ease-out) infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(212,175,55,.45)}
+    50%{transform:scale(1.05);box-shadow:0 0 0 9px rgba(212,175,55,0)}}
+  .sub{opacity:.94;line-height:1.9;font-size:17px;margin:0 0 16px}
+  .glass{position:relative;border-radius:26px;padding:22px 18px 20px;overflow:hidden;
+    background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09));
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 22px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12);
+    backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35)}
+  .glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
+    background:radial-gradient(340px 220px at var(--mx,50%) var(--my,0%),rgba(245,217,126,.22),transparent 65%)}
+  .glass>*{position:relative}
+  .stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+  .stat{min-width:104px;padding:10px 8px;border-radius:16px;background:rgba(0,0,0,.20);
+    border:1px solid rgba(212,175,55,.40)}
+  .stat b{display:block;font-size:27px;color:var(--gold-2);font-variant-numeric:tabular-nums;line-height:1.25}
+  .stat span{font-size:13.5px;opacity:.9}
+  .ver{opacity:.92;line-height:1.8;margin:0 0 16px;color:var(--gold-2)}
+  .beam{position:relative;border-radius:19px;padding:2.5px;overflow:hidden;isolation:isolate}
+  .beam::before{content:"";position:absolute;inset:-140%;z-index:-1;
+    background:conic-gradient(from 0deg,transparent 0 68%,#fff3c4 82%,var(--gold) 90%,transparent 100%);
+    animation:beamspin 3.2s linear infinite}
+  @keyframes beamspin{to{transform:rotate(360deg)}}
+  button{width:100%;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:800;cursor:pointer;
+    font-family:inherit;transition:transform .35s var(--ease-spring),filter .25s var(--ease-out)}
+  #dl{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--deep)}
+  #dl:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-2px)}
+  #dl:active:not(:disabled){transform:scale(.975)}
+  #dl:disabled{opacity:.65;cursor:wait}
+  #status{min-height:28px;margin:12px 0 0;line-height:1.8}
+  .wa{display:block;margin-top:14px;background:#25d366;color:#06351f;text-decoration:none;border-radius:16px;
+    padding:16px;font-size:18px;font-weight:700;transition:transform .35s var(--ease-spring),filter .25s var(--ease-out)}
+  .wa:hover{filter:brightness(1.05);transform:translateY(-2px)}
+  .wa:active{transform:scale(.98)}
+  h2{font-size:21px;color:var(--gold-2);margin:30px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+  .tile{background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.38);border-radius:18px;
+    padding:14px 6px 11px;opacity:0;transform:translateY(16px) scale(.96);
+    animation:rise .7s var(--ease-out) forwards;transition:border-color .25s,background .25s}
+  .tile:hover{background:rgba(255,255,255,.14);border-color:rgba(245,217,126,.8)}
+  .tile img{width:52px;height:52px;border-radius:14px;object-fit:cover;display:block;margin:0 auto 8px;
+    background:rgba(255,255,255,.10)}
+  .tile .ph{width:52px;height:52px;border-radius:14px;margin:0 auto 8px;display:flex;align-items:center;
+    justify-content:center;font-size:26px;background:rgba(255,255,255,.10)}
+  .tile b{display:block;font-size:13.5px;line-height:1.5;color:#fff;font-weight:700}
+  .tile span{font-size:11.5px;color:var(--gold-2);opacity:.9}
+  .steps{text-align:right;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.14);
+    border-radius:18px;padding:16px 20px;line-height:2;margin-top:26px}
+  .steps b{color:var(--gold-2)}
+  footer{margin-top:26px;opacity:.92;line-height:1.9}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important}
+    .rise,.tile{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
 <div class="wrap">
-  <div class="icon" aria-hidden="true">🏪</div>
-  <h1>متجر حمزاوي</h1>
-  <p class="sub">كل تطبيقات المطوّر حمزاوي بمكان واحد، خفيفة وتشتغل حتى بدون إنترنت، والتحديثات توصل تلقائياً.</p>
-  <p class="ver" id="ver">أحدث إصدار: دا يتحقق من الكتالوج…</p>
-  <div class="apps" id="apps">
-    <div class="app"><b>مناسبات الشيعة</b> — 77 مناسبة مع العدّاد والتفاصيل والأدعية وبطاقة صورة للمشاركة.</div>
-    <div class="app"><b>المسبحة الإلكترونية</b> — عدّاد يحفظ عدّك، أذكار جاهزة، وتسبيح فاطمة الزهراء (ع).</div>
-    <div class="app"><b>مفاتيح الجنان</b> — 31 مادة كاملة من الأدعية والزيارات، بحث ومفضّلة واستئناف قراءة.</div>
-    <div class="app"><b>مفكرتي حمزاوي</b> — مفكرة عربية لملاحظاتك ومهامك اليومية.</div>
-    <div class="app"><b>احسب عمرك</b> — عمرك بالتفصيل مع عدّاد حي وبرجك وعيد ميلادك القادم.</div>
-    <div class="app"><b>كيبورد حمزاوي</b> — كيبورد عربي وإنجليزي بزخرفة كتابة مباشرة.</div>
+  <div class="icon rise d1" aria-hidden="true">🏪</div>
+  <h1 class="rise d2">متجر حمزاوي</h1>
+  <div class="rise d2"><span class="badge" id="badge">جديد في المتجر</span></div>
+  <p class="sub rise d3">كل تطبيقات المطوّر حمزاوي بمكان واحد، خفيفة وتشتغل حتى بدون إنترنت، والتحديثات توصل تلقائياً.</p>
+
+  <div class="glass rise d4" id="card">
+    <div class="stats">
+      <div class="stat"><b id="stApps">…</b><span>تطبيق بالمتجر</span></div>
+      <div class="stat"><b id="stVer">…</b><span>إصدار المتجر</span></div>
+      <div class="stat"><b id="stSize">…</b><span>حجم التحميل</span></div>
+    </div>
+    <p class="ver" id="ver">أحدث إصدار: دا يتحقق من الكتالوج…</p>
+    <div class="beam"><button id="dl">⬇️ حمّل متجر حمزاوي</button></div>
+    <p id="status"></p>
   </div>
-  <button id="dl">⬇️ حمّل متجر حمزاوي</button>
-  <p id="status"></p>
-  <a class="wa" href="https://wa.me/9647725716101">💬 تواصل واتساب مع المطوّر حمزاوي</a>
-  <div class="steps">
+
+  <a class="wa rise d5" href="https://wa.me/9647725716101">💬 تواصل واتساب مع المطوّر حمزاوي</a>
+
+  <h2 class="rise d5">تطبيقات المتجر</h2>
+  <div class="grid" id="apps">
+    <div class="tile"><div class="ph">🕌</div><b>مناسبات الشيعة</b><span>1.2</span></div>
+    <div class="tile"><div class="ph">📿</div><b>المسبحة الإلكترونية</b><span>1.1</span></div>
+    <div class="tile"><div class="ph">📖</div><b>مفاتيح الجنان</b><span>1.0</span></div>
+    <div class="tile"><div class="ph">⌨️</div><b>كيبورد حمزاوي</b><span>1.4</span></div>
+    <div class="tile"><div class="ph">🎯</div><b>اللمس التلقائي</b><span>1.5</span></div>
+    <div class="tile"><div class="ph">🎬</div><b>ريزن</b><span>2.0.20</span></div>
+  </div>
+
+  <div class="steps rise d6">
     <b>خطوات التثبيت:</b><br>
     1. اضغط زر التحميل وانتظر اكتماله.<br>
     2. افتح الملف المنزّل وثبّته، ووافق على «التثبيت من مصادر غير معروفة» إذا طلبها هاتفك.<br>
@@ -55,22 +141,54 @@ const CATALOG="https://raw.githubusercontent.com/poxy11/hamzawi-apps/main/catalo
 // نسخة احتياطية فقط إذا تعذّر جلب الكتالوج الحي؛ الأصل دائماً storeUpdate من الكتالوج.
 const FALLBACK={versionName:"1.9",downloadUrl:"https://raw.githubusercontent.com/poxy11/hamzawi-apps/main/apps/hamzawi-store-1.9.apk.b64",sha256:"c4b20fc7b875b8e0c2e0c57bb3233976dc232089498625f9f56247d1dcabc6b1"};
 const btn=document.getElementById("dl"),status=document.getElementById("status"),ver=document.getElementById("ver"),appsBox=document.getElementById("apps");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let latest=null;
+/* NumberFlow: عدّاد يصعد بسلاسة بمنحنى خروج ناعم */
+function countTo(el,target,decimals,suffix){
+  if(!isFinite(target)){el.textContent="—";return}
+  const fmt=v=>v.toFixed(decimals)+(suffix||"");
+  if(reduced){el.textContent=fmt(target);return}
+  const t0=performance.now(),dur=1100;
+  (function tick(t){
+    const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);
+    el.textContent=fmt(target*e);
+    if(p<1)requestAnimationFrame(tick);
+  })(t0);
+}
+/* توهج يتبع المؤشر/اللمس على البطاقة الزجاجية دون إعاقة */
+const card=document.getElementById("card");
+card.addEventListener("pointermove",e=>{
+  const r=card.getBoundingClientRect();
+  card.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+  card.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+},{passive:true});
 async function sha256hex(buf){const h=await crypto.subtle.digest("SHA-256",buf);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}
 async function loadCatalog(){
   const c=await (await fetch(CATALOG,{cache:"no-store"})).json();
   if(c.storeUpdate&&c.storeUpdate.downloadUrl) latest=c.storeUpdate;
-  if(latest) ver.textContent="أحدث إصدار: متجر حمزاوي "+latest.versionName;
+  if(latest){
+    ver.textContent="أحدث إصدار: متجر حمزاوي "+latest.versionName;
+    countTo(document.getElementById("stVer"),parseFloat(latest.versionName),1);
+    if(latest.sizeBytes)countTo(document.getElementById("stSize"),latest.sizeBytes/1048576,1," MB");
+  }
+  if(c.store&&c.store.announcement&&c.store.announcement.badge)
+    document.getElementById("badge").textContent=c.store.announcement.badge;
   if(Array.isArray(c.apps)&&c.apps.length){
+    countTo(document.getElementById("stApps"),c.apps.length,0);
     appsBox.textContent="";
-    for(const a of c.apps){
-      const div=document.createElement("div");div.className="app";
-      const b=document.createElement("b");b.textContent=a.name+(a.versionName?" "+a.versionName:"");
-      div.appendChild(b);
-      const desc=(a.description||"").split("\n")[0].slice(0,140);
-      if(desc) div.appendChild(document.createTextNode(" — "+desc));
+    c.apps.forEach((a,i)=>{
+      const div=document.createElement("div");div.className="tile";
+      div.style.animationDelay=Math.min(i*55,900)+"ms";
+      if(a.iconUrl&&/^data:image\//.test(a.iconUrl)){
+        const img=document.createElement("img");img.src=a.iconUrl;img.alt="";img.loading="lazy";
+        div.appendChild(img);
+      }else{
+        const ph=document.createElement("div");ph.className="ph";ph.textContent="📱";div.appendChild(ph);
+      }
+      const b=document.createElement("b");b.textContent=a.name;div.appendChild(b);
+      if(a.versionName){const s=document.createElement("span");s.textContent=a.versionName;div.appendChild(s)}
       appsBox.appendChild(div);
-    }
+    });
   }
   return c;
 }
@@ -84,9 +202,14 @@ btn.onclick=async()=>{
     status.textContent="دا أنزّل متجر حمزاوي "+info.versionName+"…";
     const res=await fetch(info.downloadUrl);
     if(!res.ok) throw new Error("http "+res.status);
-    const b64=(await res.text()).replace(/\s/g,"");
-    const bin=atob(b64),bytes=new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    let bytes;
+    if(info.encoding==="none"){
+      bytes=new Uint8Array(await res.arrayBuffer());
+    }else{
+      const b64=(await res.text()).replace(/\s/g,"");
+      const bin=atob(b64);bytes=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    }
     if(info.sha256 && await sha256hex(bytes.buffer)!==info.sha256) throw new Error("hash");
     const url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
     const a=document.createElement("a");a.href=url;a.download="hamzawi-store-"+info.versionName+".apk";a.click();
